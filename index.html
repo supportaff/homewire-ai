@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>HomeWire AI — India EB Electrical Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0f1e;--bg2:#0d1425;--srf:#141e35;--bdr:#1e2d4a;--bdr2:#253655;--c:#00d4ff;--cd:rgba(0,212,255,.08);--a:#ffaa00;--r:#ff4444;--rd:rgba(255,68,68,.12);--g:#00ff88;--t:#e8edf5;--t2:#8899b8;--t3:#4a5a78}
+body{font-family:"JetBrains Mono",monospace;background:var(--bg);color:var(--t);overflow:hidden;height:100vh;width:100vw}
+h1,h2,h3,.logo,.ptitle,.dt,.mc-name{font-family:"Orbitron",sans-serif}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:3px}
+.app{display:grid;grid-template-columns:240px 1fr 300px;grid-template-rows:52px 1fr 200px;height:100vh;width:100vw}
+.topbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--bg2);border-bottom:1px solid var(--bdr);height:52px}
+.logo{font-size:.95rem;font-weight:900;letter-spacing:2px;color:var(--t);display:flex;align-items:center;gap:8px}.logo em{color:var(--c);font-style:normal}
+.lb{background:linear-gradient(135deg,#ff6b00,#ffaa00);color:#111;font-size:.42rem;padding:2px 5px;border-radius:3px;font-weight:800}
+.top-actions{display:flex;gap:5px;align-items:center}
+.btn{padding:5px 10px;border-radius:5px;font-size:.58rem;font-weight:600;cursor:pointer;border:none;transition:.1s;font-family:"JetBrains Mono";display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}.bc{background:var(--c);color:var(--bg)}.bc:hover{box-shadow:0 0 12px rgba(0,212,255,.3)}.ba{background:var(--a);color:var(--bg)}.bo{background:transparent;border:1px solid var(--bdr2);color:var(--t2)}.bo:hover{border-color:var(--c);color:var(--c)}.br{background:transparent;border:1px solid var(--r);color:var(--r)}.bs{padding:2px 6px;font-size:.5rem}
+.pal{background:var(--bg2);border-right:1px solid var(--bdr);overflow-y:auto;padding:8px}
+.ptitle{font-size:.58rem;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--bdr)}
+.cat-label{font-size:.48rem;color:var(--t3);margin:5px 0 2px;letter-spacing:1px;text-transform:uppercase}
+.ap-item{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:5px;cursor:grab;transition:.1s;margin-bottom:2px;border:1px solid transparent;background:var(--srf)}.ap-item:hover{border-color:var(--c);background:var(--cd)}.ap-icon{font-size:1rem;width:20px;text-align:center}.ap-info{flex:1;min-width:0}.ap-name{font-size:.6rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ap-w{font-size:.5rem;color:var(--c)}
+.cw{position:relative;overflow:hidden;background:var(--bg)}#wc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}#cv{position:absolute;inset:0;cursor:crosshair}
+.pa{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:grab;z-index:5}.pa:active{cursor:grabbing}
+.ab{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1rem;border:2px solid var(--bdr2);background:var(--srf);transition:.2s;position:relative}.ab.on{border-color:var(--c);box-shadow:0 0 10px rgba(0,212,255,.25);background:rgba(0,212,255,.05)}.ab.off{opacity:.3}
+.wb{position:absolute;bottom:-4px;right:-5px;background:#0a0f1e;border:1px solid var(--bdr2);color:var(--c);font-size:.32rem;padding:1px 2px;border-radius:2px;font-weight:700}.wb.off{color:var(--t3)}.ht{position:absolute;top:-4px;left:-5px;background:var(--a);color:var(--bg);font-size=.32rem;padding:1px 2px;border-radius:2px;font-weight:700}
+.pn{font-size:.4rem;color:var(--t2);text-align:center;max-width:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.db{background:var(--bg2);border-left:1px solid var(--bdr);overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:5px}
+.dc{background:var(--srf);border:1px solid var(--bdr);border-radius:5px;padding:6px}.dt{font-size:.5rem;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:2px 0;border-bottom:1px solid var(--bdr)}.sr:last-child{border-bottom:none}.sl{font-size=.55rem;color:var(--t2)}.sv{font-size=.68rem;font-weight:700}.sv.c{color:var(--c)}.sv.a{color:var(--a)}.sv.r{color:var(--r)}.sv.g{color:var(--g)}
+.mc{background:var(--srf);border:1px solid var(--bdr);border-radius:5px;padding:6px;margin-bottom:4px;position:relative}.mc-header{display:flex;align-items:center;gap:4px;margin-bottom:2px;flex-wrap:wrap}
+.mc-phase{font-size=.45rem;padding:1px 4px;border-radius:2px;font-weight:700}.mc-phase.sp{background:rgba(0,255,136,.1);color:var(--g)}.mc-phase.tp{background:rgba(255,170,0,.12);color:var(--a)}.mc-type{font-size=.45rem;padding:1px 3px;border-radius:2px}.mc-type.dom{background:rgba(0,150,255,.1);color:#4af}.mc-type.com{background:rgba(255,150,0,.1);color:#fa4}
+.mc-svc{font-size:.45rem;color:var(--t3)}.mc-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px 4px;margin:2px 0}.mc-stat{font-size=.48rem;display:flex;justify-content:space-between}.mc-actions{display:flex;gap:3px;margin-top:3px}
+.mc-del{position:absolute;top:3px;right:3px;background:var(--rd);color:var(--r);border:none;border-radius:2px;padding:1px 3px;font-size:.4rem;cursor:pointer;display:none}.mc:hover .mc-del{display:block}
+.lb{margin-top:2px}.lb-track{height:4px;background:var(--bg);border-radius:2px;overflow:hidden}.lb-fill{height:100%;border-radius:2px;transition:.3s}.lb-ok{background:linear-gradient(90deg,var(--g),var(--c))}.lb-w{background:linear-gradient(90deg,var(--a),#ff8800)}.lb-d{background:linear-gradient(90deg,var(--r),#f66);animation:bp .8s infinite}@keyframes bp{0%,100%{opacity:1}50%{opacity:.3}}
+.ll{display:flex;justify-content:space-between;font-size:.42rem;color:var(--t3);margin-top:1px}
+.ow{background:var(--rd);border:1px solid var(--r);border-radius:4px;padding:4px;font-size=.55rem;color:var(--r);font-weight:600;display:none;align-items:center;gap:3px;animation:bp 1s infinite}.ow.show{display:flex}
+.ai{grid-column:1/-1;background:var(--bg2);border-top:1px solid var(--bdr);display:flex;flex-direction:column;overflow:hidden}.aih{display:flex;align-items:center;justify-content:space-between;padding:5px 12px;border-bottom:1px solid var(--bdr)}.ait{font-size=.62rem;font-weight:700;color:var(--c);letter-spacing:1px}.aip{font-size=.48rem;color:var(--t3);padding:1px 5px;background:var(--srf);border-radius:5px;border:1px solid var(--bdr)}.aip.str{color:var(--g)}
+.aio{flex:1;overflow-y:auto;padding:6px 12px;font-size:.65rem;line-height:1.7;white-space:pre-wrap;word-wrap:break-word}.aio h3{color:var(--c);font-family:"Orbitron";margin:3px 0 1px;font-size=.68rem}.aio strong{color:var(--a)}.apl{color:var(--t3);font-style:italic;display:flex;align-items:center;justify-content:center;height:100%;text-align:center;padding:8px;line-height:1.6}
+.ac{display:inline-block;width:5px;height:11px;background:var(--c);margin-left:1px;animation:cb .8s infinite;vertical-align:middle}@keyframes cb{0%,100%{opacity:1}50%{opacity:0}}
+.pop{display:none;position:fixed;background:var(--bg2);border:1px solid var(--bdr);border-radius:7px;padding:8px;z-index:50;width:185px;box-shadow:0 4px 20px rgba(0,0,0,.5)}.pop.open{display:block}.pop-t{font-size=.6rem;font-weight:700;color:var(--c);margin-bottom:4px}.pop-r{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.pop-r label{font-size=.52rem;color:var(--t2)}.pop-r input[type=number],.pop-r select{width:65px;padding:2px 3px;background:var(--srf);border:1px solid var(--bdr);border-radius:3px;color:var(--t);font-size=.55rem;font-family:inherit;outline:none}.pop-r input:focus{border-color:var(--c)}
+.tog{width:26px;height:14px;background:var(--bdr);border-radius:7px;cursor:pointer;position:relative;transition:.2s}.tog.on{background:var(--c)}.tog::after{content:"";position:absolute;width:10px;height:10px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s}.tog.on::after{left:14px}
+.pop-a{display:flex;gap:3px;justify-content:flex-end;margin-top:4px}
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center}.mo.open{display:flex}.mod{background:var(--bg2);border:1px solid var(--bdr);border-radius:8px;padding:12px;width:340px;max-width:92vw}.mod h3{font-size=.72rem;margin-bottom:6px;color:var(--c)}.mod label{display:block;font-size=.52rem;color:var(--t2);margin-bottom:1px;font-weight:600}.mod input,.mod select{width:100%;padding:4px 6px;background:var(--srf);border:1px solid var(--bdr);border-radius:4px;color:var(--t);font-size=.65rem;font-family:inherit;outline:none;margin-bottom:5px}.mod input:focus,.mod select:focus{border-color:var(--c)}.ma{display:flex;gap:4px;justify-content:flex-end;margin-top:3px}.hr{border:none;border-top:1px solid var(--bdr);margin:4px 0}.sm{font-size:.45rem;color:var(--t3);line-height:1.4}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">⚡ Home<em>Wire</em> <span class="lb">AI IN</span></div>
+  <div class="top-actions">
+    <button class="btn bo bs" onclick="openRM()">+ Room</button>
+    <button class="btn ba bs" onclick="openMM()">+ Meter</button>
+    <button class="btn bo bs" onclick="clearAll()">Clear</button>
+    <button class="btn bc" onclick="analyze()">🤖 AI Analyze</button>
+  </div>
+</div>
+
+<!-- PALETTE -->
+<div class="pal">
+  <div class="ptitle">⚡ Appliances — Click or Drag</div>
+  <div id="pl"></div>
+</div>
+
+<!-- CANVAS -->
+<div class="cw" id="cw">
+  <svg id="wc"></svg>
+  <div id="cv"></div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="db">
+  <div class="dc"><div class="dt">⚡ Meters</div><div id="ml"></div></div>
+  <div class="dc">
+    <div class="dt">📊 Total Load</div>
+    <div class="sr"><span class="sl">Watts</span><span class="sv c" id="dw">0 W</span></div>
+    <div class="sr"><span class="sl">Amps</span><span class="sv" id="da">0.0 A</span></div>
+    <div class="sr"><span class="sl">kWh/mo</span><span class="sv" id="dk">0</span></div>
+    <div class="sr"><span class="sl">Est ₹/mo</span><span class="sv a" id="dc">₹0</span></div>
+    <div class="sr"><span class="sl">Active</span><span class="sv" id="dn">0/0</span></div>
+  </div>
+  <div class="dc"><div class="dt">🔌 Per-Meter Load</div><div id="cl"></div></div>
+  <div class="ow" id="ow">⚠️ OVERLOAD — Exceeds safe limit!</div>
+</div>
+
+<!-- AI PANEL -->
+<div class="ai">
+  <div class="aih"><span class="ait">🤖 AI Energy Advisor (India EB)</span><span class="aip" id="aip">Ready</span></div>
+  <div class="aio" id="aio"><div class="apl">Add meters & appliances, then click "AI Analyze" for load balancing, tariff optimization, phase advice, and EB bill savings...</div></div>
+</div>
+
+</div><!-- /app -->
+
+<!-- METER MODAL -->
+<div class="mo" id="mm">
+  <div class="mod">
+    <h3 id="mm-t">Add Meter</h3>
+    <label>Meter Name</label><input type="text" id="mn" placeholder="e.g., Home Main, Shop Meter">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+      <div><label>Phase</label><select id="mph"><option value="1ph">1-Phase 230V</option><option value="3ph">3-Phase 415V</option></select></div>
+      <div><label>Type</label><select id="mty"><option value="domestic">Domestic</option><option value="commercial">Commercial</option></select></div>
+    </div>
+    <label>State / Electricity Board</label><select id="mst"></select>
+    <label>EB Service Number (optional)</label><input type="text" id="msn" placeholder="e.g., 1234567890">
+    <div class="sm">Used to fetch consumption data from your DISCOM</div>
+    <div class="ma"><button class="btn bo" onclick="closeMM()">Cancel</button><button class="btn bc" onclick="saveMeter()">Add Meter</button></div>
+  </div>
+</div>
+
+<!-- ROOM MODAL -->
+<div class="mo" id="rm">
+  <div class="mod">
+    <h3>🏠 Add Room</h3>
+    <label>Name</label><input type="text" id="rn" placeholder="e.g., Bedroom">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+      <div><label>Width (ft)</label><input type="number" id="rw" value="12" min="4"></div>
+      <div><label>Height (ft)</label><input type="number" id="rh" value="10" min="4"></div>
+    </div>
+    <div class="ma"><button class="btn bo" onclick="closeRM()">Cancel</button><button class="btn bc" onclick="addRoom()">Add</button></div>
+  </div>
+</div>
+
+<!-- APPLIANCE POPOVER -->
+<div class="pop" id="pop">
+  <div class="pop-t" id="pop-t">Appliance</div>
+  <div class="pop-r"><label>Power</label><span style="font-size:.58rem;color:#00d4ff" id="pop-w">0W</span></div>
+  <div class="pop-r"><label>On/Off</label><div class="tog" id="pop-tog" onclick="togglePop()"></div></div>
+  <div class="pop-r"><label>Hrs/Day</label><input type="number" id="pop-h" value="4" min="0" max="24" step="0.5" onchange="setHrs(this.value)"></div>
+  <div class="pop-r"><label>Meter</label><select id="pop-m" onchange="moveToMeter()"></select></div>
+  <div class="pop-a"><button class="btn br bs" onclick="delApp()">🗑 Delete</button><button class="btn bo bs" onclick="closePop()">Close</button></div>
+</div>
+
+<script>
+var APPS=[
+  {id:"led",name:"LED Bulb",icon:"💡",w:10,cat:"Lighting"},
+  {id:"inc",name:"Incandescent",icon:"💡",w:60,cat:"Lighting"},
+  {id:"fan",name:"Ceiling Fan",icon:"🌀",w:75,cat:"HVAC"},
+  {id:"ac",name:"AC Unit",icon:"❄️",w:1500,cat:"HVAC"},
+  {id:"fridge",name:"Refrigerator",icon:"🧊",w:150,cat:"Kitchen"},
+  {id:"tv",name:"TV",icon:"📺",w:100,cat:"Electronics"},
+  {id:"washer",name:"Washer",icon:"🫧",w:500,cat:"Laundry"},
+  {id:"micro",name:"Microwave",icon:"📡",w:1000,cat:"Kitchen"},
+  {id:"heater",name:"Heater",icon:"🔥",w:2000,cat:"HVAC"},
+  {id:"laptop",name:"Laptop",icon:"💻",w:65,cat:"Electronics"},
+  {id:"wh",name:"Water Heater",icon:"🚿",w:3000,cat:"HVAC"},
+  {id:"dish",name:"Dishwasher",icon:"🍽️",w:1800,cat:"Kitchen"}
+];
+var STATES=["Tamil Nadu (TANGEDCO)","Karnataka (BESCOM)","Maharashtra (MSEDCO)","Delhi (DISCOM)","Telangana (TSSPDCL)","Kerala (KSEB)","Custom"];
+var V1=230,V3=415,CSP=15,CTP=25;
+var rooms=[],meters=[],popId=null,dragType=null,streaming=false;
+
+function uid(){return Math.random().toString(36).slice(2,8)}
+function el(id){return document.getElementById(id)}
+function qsa(s){return document.querySelectorAll(s)}
+function fmt(t){return t.replace(/### (.+)/g,'<h3 style="color:#00d4ff;font-family:Orbitron;margin:3px 0;font-size:.65rem">$1</h3>').replace(/\*\*(.+?)\*\*/g,'<strong style="color:#ffaa00">$1</strong>').replace(/\n/g,'<br>')}
+function getMeter(id){return meters.find(function(m){return m.id===id})}
+function findApp(id){for(var i=0;i<meters.length;i++){var f=meters[i].appliances.find(function(a){return a.id===id});if(f)return f}return null}
+function calcStats(m){
+  var v=m.phase==="3ph"?V3:V1,cm=m.phase==="3ph"?CTP:CSP;
+  var on=(m.appliances||[]).filter(function(a){return a.isOn});
+  var tw=on.reduce(function(s,a){return s+a.w},0);
+  var mk=(m.appliances||[]).reduce(function(s,a){return s+(a.isOn?a.w*a.hours*30/1000:0)},0);
+  return {tw:tw,ta:tw/v,mkwh:mk,cm:cm,on:on.length,tot:(m.appliances||[]).length,ov:tw/v>cm};
+}
+
+function init(){
+  renderPalette();renderMeters();renderPlaced();updateDash();
+  var ms=el("mst");ms.innerHTML="";
+  STATES.forEach(function(s){var o=document.createElement("option");o.value=s;o.textContent=s;ms.appendChild(o)});
+  if(meters.length===0)openMM();
+}
+
+function renderPalette(){
+  var list=el("pl"),cats={},html="";
+  APPS.forEach(function(a){if(!cats[a.cat])cats[a.cat]=[];cats[a.cat].push(a)});
+  for(var cat in cats){
+    html+='<div class="cat-label">'+cat+'</div>';
+    cats[cat].forEach(function(a){
+      html+='<div class="ap-item" draggable="true" data-type="'+a.id+'" ondragstart="ds(event,\''+a.id+'\')" onclick="qp(\''+a.id+'\')"><div class="ap-icon">'+a.icon+'</div><div class="ap-info"><div class="ap-name">'+a.name+'</div><div class="ap-w">'+a.w+'W · '+(a.w/V1).toFixed(1)+'A</div></div></div>';
+    });
+  }
+  list.innerHTML=html;
+}
+
+function openMM(id){
+  el("mm").classList.add("open");
+  if(id){var m=getMeter(id);el("mn").value=m.name;el("mph").value=m.phase;el("mty").value=m.type;el("msn").value=m.serviceNumber||"";el("mm-t").textContent="Edit Meter";el("mn").dataset.id=id}
+  else{el("mn").value="";el("mph").value="1ph";el("mty").value="domestic";el("msn").value="";el("mm-t").textContent="Add Meter";delete el("mn").dataset.id}
+  el("mn").focus();
+}
+function closeMM(){el("mm").classList.remove("open")}
+function saveMeter(){
+  var name=el("mn").value.trim()||"Meter "+(meters.length+1);
+  var id=el("mn").dataset.id;
+  if(id){var m=getMeter(id);m.name=name;m.phase=el("mph").value;m.type=el("mty").value;m.state=el("mst").value;m.serviceNumber=el("msn").value.trim()}
+  else meters.push({id:"m-"+uid(),name:name,phase:el("mph").value,type:el("mty").value,state:el("mst").value,serviceNumber:el("msn").value.trim(),appliances:[]});
+  autoLayout();renderMeters();renderPlaced();drawWires();updateDash();closeMM();
+}
+function editMeter(id){openMM(id)}
+function delMeter(id){if(!confirm("Delete?"))return;meters=meters.filter(function(m){return m.id!==id});renderMeters();renderPlaced();drawWires();updateDash()}
+
+function autoLayout(){for(var i=0;i<meters.length;i++){var m=meters[i];m.x=30+i*260;m.y=45;for(var j=0;j<(m.appliances||[]).length;j++){m.appliances[j].x=m.x+5+j%5*46;m.appliances[j].y=m.y+14+Math.floor(j/5)*46}}}
+
+function renderPlaced(){
+  qsa(".pa").forEach(function(e){e.remove()});qsa(".mz").forEach(function(e){e.remove()});
+  var cv=el("cv");
+  meters.forEach(function(m){
+    var zone=document.createElement("div");zone.className="mz";
+    zone.style.cssText="position:absolute;left:"+(m.x-3)+"px;top:"+(m.y-12)+"px;width:250px;min-height:65px;border:1px dashed rgba(0,212,255,.2);border-radius:4px;pointer-events:none;z-index:1";
+    cv.appendChild(zone);
+    var lbl=document.createElement("div");lbl.className="mz";
+    lbl.style.cssText="position:absolute;left:"+(m.x)+"px;top:"+(m.y-10)+"px;font-family:Orbitron;font-size:.45rem;font-weight:700;color:#00d4ff;letter-spacing:1px;pointer-events:none;z-index:3;white-space:nowrap";
+    lbl.textContent=m.name+" ("+m.phase.toUpperCase()+") "+(m.type==="commercial"?"[COM]":"[DOM]");
+    cv.appendChild(lbl);
+    (m.appliances||[]).forEach(function(a){
+      var d=document.createElement("div");d.className="pa";d.id="pa-"+a.id;
+      d.style.cssText="left:"+a.x+"px;top:"+a.y+"px";
+      d.innerHTML='<div class="ab '+(a.isOn?"on":"off")+'">'+a.icon+'<span class="wb '+(a.isOn?"":"off")+'">'+(a.isOn?a.w+"W":"OFF")+'</span><span class="ht">'+a.hours+'h</span></div><div class="pn">'+a.name+'</div>';
+      d.draggable=true;
+      d.ondragstart=function(e){e.dataTransfer.setData("aid",a.id)};
+      d.ondragend=function(e){moveApp(a.id,e)};
+      d.onclick=function(e){e.stopPropagation();openPop(a,e)};
+      cv.appendChild(d);
+    });
+  });
+  el("cv").ondragover=function(e){e.preventDefault()};
+  el("cv").ondrop=onDrop;
+}
+
+function lookupEB(mId){
+  var m=getMeter(mId);
+  if(!m.serviceNumber){alert("Enter service number first (click Edit)");return}
+  el("aip").textContent="...";el("aip").className="aip str";el("aio").innerHTML="Fetching from "+m.state+"...";
+  fetch("/api/eb-lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({serviceNumber:m.serviceNumber,state:m.state,consumerType:m.type})})
+  .then(function(r){return r.json()}).then(function(d){
+    if(d.error){el("aio").innerHTML='<span style="color:#ff4444">'+d.error+'</span>';el("aip").textContent="Error";return}
+    m.lastBill=d.breakdown.total;m.lastUnits=d.lastBillUnits;renderMeters();
+    var h='📋 <strong>EB Bill — #'+d.serviceNumber+'</strong><br>State: '+d.state+' | Type: '+d.consumerType+' | Load: '+d.connectedLoad+'<br>Bill: <strong>₹'+d.breakdown.total+'</strong> ('+d.lastBillUnits+' units)<br>Energy: ₹'+d.breakdown.energyCharges+' | Fixed: ₹'+d.breakdown.fixedCharge+' | Duty: ₹'+d.breakdown.tax;
+    if(d.breakdown.demandCharge)h+=' | Demand: ₹'+d.breakdown.demandCharge;
+    h+='<br><em>'+d.note+'</em>';el("aio").innerHTML=h;el("aip").textContent="Done";el("aip").className="aip";
+  }).catch(function(e){el("aio").innerHTML="Error: "+e.message;el("aip").textContent="Error"});
+}
+
+function renderMeters(){
+  var wrap=el("ml");if(!wrap)return;
+  if(!meters.length){wrap.innerHTML='<div style="font-size:.52rem;color:#4a5a78;text-align:center;padding:6px">Click "+ Meter" to start</div>';return}
+  var html="";meters.forEach(function(m){
+    var s=calcStats(m),ov=s.ov?"d":s.ta>s.cm*0.6?"w":"o";
+    html+='<div class="mc"><div class="mc-del" onclick="delMeter(\''+m.id+'\')">×</div>';
+    html+='<div class="mc-header"><span class="mc-name" style="font-size=.58rem;color:#00d4ff;font-weight:700">⚡ '+m.name+'</span>';
+    html+='<span class="mc-phase '+(m.phase==="3ph"?"tp":"sp")+'">'+m.phase.toUpperCase()+'</span>';
+    html+='<span class="mc-type '+(m.type==="commercial"?"com":"dom")+'">'+(m.type==="commercial"?"COM":"DOM")+'</span></div>';
+    html+='<div class="mc-svc">'+m.state+(m.serviceNumber?" | #"+m.serviceNumber:"")+'</div>';
+    html+='<div class="mc-stats"><div class="mc-stat"><span>Watts</span><span style="font-size:.55rem;color:#00d4ff;font-weight:700">'+s.tw+'W</span></div><div class="mc-stat"><span>Amps</span><span style="font-size:.55rem;font-weight:700;color:'+(ov==="d"?"#ff4444":ov==="w"?"#ffaa00":"#00ff88")+'">'+s.ta.toFixed(1)+'A</span></div><div class="mc-stat"><span>kWh/mo</span><span style="font-size:.55rem">'+s.mkwh.toFixed(0)+'</span></div><div class="mc-stat"><span>Active</span><span style="font-size:.55rem">'+s.on+'/'+s.tot+'</span></div></div>';
+    if(m.lastBill)html+='<div class="mc-stat"><span>Last Bill</span><span style="font-size:.55rem;color:#ffaa00;font-weight:700">₹'+m.lastBill+'</span></div>';
+    html+='<div class="lb"><div class="lb-track"><div class="lb-fill lb-'+ov+'" style="width:'+Math.min((s.ta/s.cm)*100,100)+'%"></div></div>';
+    html+='<div class="ll"><span>Circuit</span><span>'+s.ta.toFixed(1)+'A / '+s.cm+'A</span></div></div>';
+    html+='<div class="mc-actions"><button class="btn bo bs" onclick="editMeter(\''+m.id+'\')">Edit</button><button class="btn bo bs" onclick="lookupEB(\''+m.id+'\')">Fetch EB</button></div></div>';
+  });
+  wrap.innerHTML=html;
+}
+
+function ds(e,type){dragType=type;e.dataTransfer.setData("text/plain",type)}
+function qp(type){if(!meters.length){alert("Add a meter first!");return}placeApp(type,meters[0].id)}
+function onDrop(e){
+  e.preventDefault();var type=e.dataTransfer.getData("text/plain")||dragType;if(!type)return;
+  var rect=el("cv").getBoundingClientRect();var x=e.clientX-rect.left-17,y=e.clientY-rect.top-17;
+  var tid=meters.length>0?meters[0].id:null;
+  for(var i=0;i<meters.length;i++){var m=meters[i];if(x>=m.x-10&&x<=m.x+245&&y>=m.y-18&&y<=m.y+240){tid=m.id;break}}
+  if(tid)placeApp(type,tid);dragType=null;
+}
+function placeApp(type,mId){
+  var def=APPS.find(function(a){return a.id===type});if(!def)return;
+  var m=getMeter(mId);if(!m)return;if(!m.appliances)m.appliances=[];
+  m.appliances.push({id:"a-"+uid(),type:def.id,name:def.name,icon:def.icon,w:def.w,cat:def.cat,isOn:true,hours:4,x:0,y:0,meterId:mId});
+  autoLayout();renderPlaced();drawWires();updateDash();
+}
+function moveApp(aid,e){
+  var app=null,om=null;for(var i=0;i<meters.length;i++){var idx=meters[i].appliances.findIndex(function(a){return a.id===aid});if(idx>=0){app=meters[i].appliances[idx];om=meters[i];break}}
+  if(!app)return;
+  var rect=el("cv").getBoundingClientRect();var nx=e.clientX-rect.left-17,ny=e.clientY-rect.top-17;
+  for(var i=0;i<meters.length;i++){var m=meters[i];if(nx>=m.x-10&&nx<=m.x+245&&ny>=m.y-18&&ny<=m.y+270){if(m.id!==om.id){om.appliances.splice(om.appliances.indexOf(app),1);app.meterId=m.id;m.appliances.push(app)}break}}
+  autoLayout();renderPlaced();drawWires();renderMeters();updateDash();
+}
+function openPop(a,e){
+  popId=a.id;el("pop-t").textContent=a.icon+" "+a.name;
+  el("pop-w").textContent=a.w+"W ("+(a.w/V1).toFixed(1)+"A@1ph / "+(a.w/V3).toFixed(1)+"A@3ph)";
+  el("pop-h").value=a.hours;el("pop-tog").className="tog"+(a.isOn?" on":"");
+  var ms=el("pop-m");ms.innerHTML="";meters.forEach(function(m){var o=document.createElement("option");o.value=m.id;o.textContent=m.name+" ("+m.phase.toUpperCase()+")";if(a.meterId===m.id)o.selected=true;ms.appendChild(o)});
+  el("pop").style.cssText="left:"+Math.min(e.clientX,window.innerWidth-200)+"px;top:"+Math.min(e.clientY,window.innerHeight-170)+"px";
+  el("pop").classList.add("open");
+}
+function closePop(){el("pop").classList.remove("open");popId=null}
+function togglePop(){var a=findApp(popId);if(!a)return;a.isOn=!a.isOn;el("pop-tog").className="tog"+(a.isOn?" on":"");updateAppUI(a);drawWires();updateDash()}
+function setHrs(v){var a=findApp(popId);if(!a)return;a.hours=Math.max(0,Math.min(24,parseFloat(v)||0));updateAppUI(a);updateDash()}
+function moveToMeter(){if(!popId)return;var nid=el("pop-m").value;for(var i=0;i<meters.length;i++){var idx=meters[i].appliances.findIndex(function(a){return a.id===popId});if(idx>=0){if(meters[i].id===nid)return;var app=meters[i].appliances.splice(idx,1)[0];app.meterId=nid;getMeter(nid).appliances.push(app);autoLayout();renderPlaced();renderMeters();drawWires();updateDash();closePop();return}}}
+function delApp(){if(!popId)return;for(var i=0;i<meters.length;i++)meters[i].appliances=meters[i].appliances.filter(function(a){return a.id!==popId});closePop();renderPlaced();renderMeters();drawWires();updateDash()}
+function updateAppUI(a){var pa=el("pa-"+a.id);if(!pa)return;var b=pa.querySelector(".ab");if(b)b.className="ab"+(a.isOn?"on":"off");var w=pa.querySelector(".wb");if(w){w.textContent=a.isOn?a.w+"W":"OFF";w.className="wb"+(a.isOn?"":" off")}}
+
+function drawWires(){
+  var svg=el("wc");if(!svg)return;
+  var wrap=el("cw");if(!wrap)return;
+  var wr=wrap.getBoundingClientRect(),paths="";
+  meters.forEach(function(m){
+    var bx=m.x-10,by=m.y+42,bc=m.phase==="3ph"?"#aa66ff":"#00d4ff",v=m.phase==="3ph"?V3:V1;
+    paths+='<rect x="'+(bx-18)+'" y="'+(by-14)+'" width="36" height="28" rx="4" fill="none" stroke="rgba(0,212,255,.2)" stroke-width="1"><animate attributeName="stroke-opacity" values=".2;.06;.2" dur="3s" repeatCount="indefinite"/></rect>';
+    paths+='<text x="'+bx+'" y="'+(by-3)+'" text-anchor="middle" fill="'+bc+'" font-size="4.5" font-family="Orbitron">MAIN</text>';
+    (m.appliances||[]).filter(function(a){return a.isOn}).forEach(function(a){
+      var ax=a.x+17,ay=a.y+17,mx=(ax+bx)/2;
+      var col=a.w>=2000?"#ff4444":a.w>=1000?"#ffaa00":bc;
+      paths+='<path d="M'+ax+','+ay+' C'+mx+','+ay+' '+mx+','+by+' '+bx+','+by+'" fill="none" stroke="'+col+'" stroke-width="1" opacity=".4"><animate attributeName="stroke-dasharray" values="0,999;999,0" dur=".5s" fill="freeze"/></path>';
+      paths+='<circle cx="'+ax+'" cy="'+ay+'" r="1.8" fill="'+col+'"><animate attributeName="opacity" values=".6;.15;.6" dur="1.5s" repeatCount="indefinite"/></circle>';
+    });
+  });
+  svg.innerHTML=paths;
+}
+
+function updateDash(){
+  var tW=0,tA=0,tK=0,anyO=false,tOn=0,tAll=0,html="";
+  meters.forEach(function(m){var s=calcStats(m);tW+=s.tw;tA+=s.ta;tK+=s.mkwh;if(s.ov)anyO=true;tOn+=s.on;tAll+=s.tot;var ov=s.ov?"d":s.ta>s.cm*0.6?"w":"o";html+='<div class="sr"><span class="sl">'+m.name+'</span><span class="sv '+(ov==="d"?"r":ov==="w"?"a":"c")+'">'+s.ta.toFixed(1)+'A</span></div>'});
+  el("dw").textContent=tW.toLocaleString()+" W";el("da").textContent=tA.toFixed(1)+" A";
+  el("dk").textContent=tK.toFixed(0);el("dc").textContent="₹"+(tK*8).toFixed(0);
+  el("dn").textContent=tOn+"/"+tAll;el("cl").innerHTML=html||"";
+  el("ow").className="ow"+(anyO?" show":"");
+}
+
+function openRM(){el("rm").classList.add("open");el("rn").value="";el("rn").focus()}
+function closeRM(){el("rm").classList.remove("open")}
+function addRoom(){rooms.push({id:"r-"+uid(),name:el("rn").value.trim()||"Room "+(rooms.length+1),width:parseInt(el("rw").value)||12,height:parseInt(el("rh").value)||10});renderRooms();closeRM()}
+function renderRooms(){qsa(".ro").forEach(function(e){e.remove()});var cv=el("cv");rooms.forEach(function(r){var d=document.createElement("div");d.className="ro";d.style.cssText="position:absolute;border:1px solid rgba(0,212,255,.07);border-radius:3px;pointer-events:none;z-index:0;left:"+r.x+"px;top:"+r.y+"px;width:"+(r.width*8)+"px;height:"+(r.height*8)+"px";cv.appendChild(d)})}
+
+function analyze(){
+  if(streaming)return;streaming=true;el("aio").innerHTML="";el("aip").textContent="Analyzing...";el("aip").className="aip str";
+  var prompt="Analyze this Indian electrical setup with EB context.\n\n";
+  meters.forEach(function(m){
+    var s=calcStats(m),v=m.phase==="3ph"?V3:V1;
+    prompt+="Meter: "+m.name+" | "+m.phase+" ("+v+"V) | "+m.type+" | "+m.state+"\n";
+    prompt+="Load: "+s.tw+"W, "+s.ta.toFixed(1)+"A, "+s.mkwh.toFixed(0)+" kWh/mo\n";
+    if(m.lastBill)prompt+="Last EB Bill: ₹"+m.lastBill+" ("+m.lastUnits+" units)\n";
+    prompt+="Appliances: "+m.appliances.map(function(a){return a.name+" "+a.w+"W "+(a.isOn?"ON":"OFF")+" "+a.hours+"h/day"}).join("; ")+"\n\n";
+  });
+  prompt+="Give: 1) Energy Score 2) Overload Risks 3) Tariff Optimization (domestic vs commercial) 4) Phase advice (1ph vs 3ph) 5) EB bill savings tips 6) Solar/net metering ROI 7) Estimated ₹/mo savings. Reference BEE star ratings, MNRE subsidies, Indian slab rates.";
+  fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({meters:meters,rooms:rooms,costPerKwh:8})})
+  .then(function(res){return res.body.getReader()}).then(function(reader){
+    var d=new TextDecoder(),buf="",txt="";function rd(){return reader.read().then(function(r){
+      if(r.done){el("aio").innerHTML=fmt(txt);el("aip").textContent="Done";el("aip").className="aip";streaming=false;return}
+      buf+=d.decode(r.value,{stream:true});var lines=buf.split("\n");buf=lines.pop()||"";
+      for(var i=0;i<lines.length;i++){var t=lines[i].trim();if(!t.startsWith("data: ")||t==="data: [DONE]")continue;try{var j=JSON.parse(t.substring(6));if(j.text){txt+=j.text;el("aio").innerHTML=fmt(txt)+'<span class="ac"></span>';el("aio").scrollTop=99999;}if(j.error){txt+="<br>⚠️ "+j.error}}catch(e){}}
+      return rd();
+    })}
+    return rd();
+  }).catch(function(e){el("aio").innerHTML="Error: "+e.message;el("aip").textContent="Error";streaming=false});
+}
+
+function clearAll(){if(!confirm("Clear everything?"))return;meters=[];rooms=[];popId=null;renderMeters();renderPlaced();drawWires();updateDash()}
+
+if(document.readyState==="complete")init();else window.addEventListener("load",init);
+window.addEventListener("resize",drawWires);
+</script>
+</body>
+</html>
